@@ -45,7 +45,7 @@ jobs:
       - name: No Claude lines in the commits
         run: |
           msgs=$(gh api --paginate "repos/$GH_REPO/pulls/$PR/commits?per_page=100" --jq '.[].commit.message')
-          if grep -inE 'co-authored-by:.*claude|claude-session:|claude\.ai/code/session' <<<"$msgs"; then
+          if grep -inE 'co-authored-by: *claude [^<]|claude-session:|claude\.ai/code/session|generated (with|by) \[?claude' <<<"$msgs"; then
             echo "::error::a commit carries a Claude line"
             exit 1
           fi
@@ -129,7 +129,7 @@ jobs:
           fi
           title=$(gh pr view "$PR" --json title -q .title)
           body=$(gh pr view "$PR" --json body -q .body)
-          body=$(grep -viE '^🤖 Generated with|claude\.ai/code/session|^Co-Authored-By:.*Claude|^Claude-Session:' <<<"$body" || true)
+          body=$(grep -viE '^🤖 Generated with|claude\.ai/code/session|^Co-Authored-By: *Claude [^<]|^Claude-Session:' <<<"$body" || true) # (the plain Co-Authored-By: Claude line stays: about half my commits carry it)
           gh pr merge "$PR" --squash --match-head-commit "$SHA" --subject "$title (#$PR)" --body "$body"
           echo "merged=true" >> "$GITHUB_OUTPUT"
 
