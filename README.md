@@ -6,7 +6,7 @@ I’m **[John](https://jnguyen-ai-engineer.vercel.app/)**
 
 I like to build tools to solve problems and automate boring tasks.
 
-Currently working on an Excel add-on tool because I find **[Excel](https://github.com/ricepillow3000/excel-anomaly-hunter)**
+Currently working on an Excel add-on tool because I find **[Excel](https://github.com/ricepillow3000/Arcas)**
  to be so soul-sucking.
 
 If a problem pops up in my head, there is a good chance I will build and ship it.
